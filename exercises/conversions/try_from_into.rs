@@ -41,6 +41,12 @@ enum IntoColorError {
 impl TryFrom<(i16, i16, i16)> for Color {
     type Error = IntoColorError;
     fn try_from(tuple: (i16, i16, i16)) -> Result<Self, Self::Error> {
+        let (red, green, blue) = tuple;
+        Ok(Color {
+            red: to_u8(red)?,
+            green: to_u8(green)?,
+            blue: to_u8(blue)?,
+        })
     }
 }
 
@@ -48,6 +54,12 @@ impl TryFrom<(i16, i16, i16)> for Color {
 impl TryFrom<[i16; 3]> for Color {
     type Error = IntoColorError;
     fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {
+        let [red, green, blue] = arr;
+        Ok(Color {
+            red: to_u8(red)?,
+            green: to_u8(green)?,
+            blue: to_u8(blue)?,
+        })
     }
 }
 
@@ -55,7 +67,12 @@ impl TryFrom<[i16; 3]> for Color {
 impl TryFrom<&[i16]> for Color {
     type Error = IntoColorError;
     fn try_from(slice: &[i16]) -> Result<Self, Self::Error> {
+        let arr: [i16; 3] = slice.try_into().map_err(|_| IntoColorError::BadLen)?;
+        Color::try_from(arr)
     }
+}
+fn to_u8(value: i16) -> Result<u8, IntoColorError> {
+    u8::try_from(value).map_err(|_| IntoColorError::IntConversion)
 }
 
 fn main() {

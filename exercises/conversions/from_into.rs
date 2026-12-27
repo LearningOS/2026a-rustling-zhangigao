@@ -44,6 +44,22 @@ impl Default for Person {
 
 impl From<&str> for Person {
     fn from(s: &str) -> Person {
+        if s.is_empty() {
+            return Person::default();
+        }
+        let mut spliter = s.split(",");
+        let name = match spliter.next() {
+            Some(name) if !name.is_empty() => name.to_string(),
+            _ => return Person::default(),
+        };
+        let age = match spliter.next().map(str::parse<usize>()) {
+            Some(age) => age,
+            _ => return Person::default(),
+        };
+        if parts.next().is_some() {
+            return Person::default();
+        }
+        Person { name, age }
     }
 }
 

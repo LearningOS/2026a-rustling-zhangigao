@@ -1,6 +1,6 @@
 /*
-	heap
-	This question requires you to implement a binary heap function
+    heap
+    This question requires you to implement a binary heap function
 */
 // I AM NOT DONE
 
@@ -37,7 +37,19 @@ where
     }
 
     pub fn add(&mut self, value: T) {
-        //TODO
+        self.count += 1;
+        let mut idx = self.count;
+        let mut parent_idx = self.parent_idx(idx);
+        self.items.push(value);
+        while parent_idx >= 1 {
+            if (self.comparator)(&self.items[idx], &self.items[parent_idx]) {
+                self.items.swap(parent_idx, idx);
+                idx = parent_idx;
+                parent_idx = self.parent_idx(idx);
+            } else {
+                break;
+            }
+        }
     }
 
     fn parent_idx(&self, idx: usize) -> usize {
@@ -57,8 +69,13 @@ where
     }
 
     fn smallest_child_idx(&self, idx: usize) -> usize {
-        //TODO
-		0
+        let left = self.left_child_idx(idx);
+        let right = self.right_child_idx(idx);
+        if right <= self.count && (self.comparator)(&self.items[right], &self.items[left]) {
+            right
+        } else {
+            left
+        }
     }
 }
 
@@ -84,8 +101,22 @@ where
     type Item = T;
 
     fn next(&mut self) -> Option<T> {
-        //TODO
-		None
+        if self.count == 0 {
+            return None;
+        }
+        self.count -= 1;
+        let mut idx: usize = 1;
+        let top = self.items.swap_remove(idx);
+        while self.children_present(idx) {
+            let child_idx = self.smallest_child_idx(idx);
+            if !((self.comparator)(&self.items[idx], &self.items[child_idx])) {
+                self.items.swap(child_idx, idx);
+                idx = child_idx;
+            } else {
+                break;
+            }
+        }
+        Some(top)
     }
 }
 

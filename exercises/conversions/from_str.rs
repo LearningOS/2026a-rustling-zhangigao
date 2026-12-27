@@ -52,6 +52,28 @@ enum ParsePersonError {
 impl FromStr for Person {
     type Err = ParsePersonError;
     fn from_str(s: &str) -> Result<Person, Self::Err> {
+        if s.is_empty() {
+            return Err(ParsePersonError::Empty);
+        }
+        let mut spliter = s.split(",").into_iter();
+        let name = match spliter.next() {
+            Some(name) if !name.is_empty() => name.to_string(),
+            _ => return Err(ParsePersonError::NoName),
+        };
+        let age = match spliter.next() {
+            Some(age) => match age.parse::<usize>() {
+                Ok(age) => age,
+                Err(e) => return Err(ParsePersonError::ParseInt(e)),
+            },
+            _ => return Err(ParsePersonError::BadLen),
+        };
+        if let Some(_) = spliter.next() {
+            return Err(ParsePersonError::BadLen);
+        }
+        Ok(Person {
+            name: name,
+            age: age,
+        })
     }
 }
 
