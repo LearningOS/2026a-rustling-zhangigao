@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2084,
   "repository": "LearningOS/2026a-rustling-zhangigao",
-  "commit": "4f34ca43aa8c06d6b1772f284aea0634a46e6d7f",
-  "score": 109,
+  "commit": "7c0bba098de6c7c0b8768a3eece7c7d23320a089",
+  "score": 110,
   "totalScore": 110,
   "exercises": [
     {
@@ -646,9 +646,9 @@
     {
       "name": "from_into",
       "max": 1,
-      "score": 0,
-      "status": "fail",
-      "exitCode": 1
+      "score": 1,
+      "status": "pass",
+      "exitCode": 0
     },
     {
       "name": "from_str",
@@ -778,9 +778,9 @@
     }
   ],
   "student": "zhangigao",
-  "runId": "52775604091",
+  "runId": "52777856611",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
